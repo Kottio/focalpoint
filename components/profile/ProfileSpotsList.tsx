@@ -1,3 +1,4 @@
+import { track } from "@/lib/analytics";
 import { UserSpots } from "@/types/userData";
 import Image from "next/image";
 
@@ -6,7 +7,10 @@ interface ProfileSpotsListProps {
   onSpotClick?: (spotId: number) => void;
 }
 
-export function ProfileSpotsList({ spots, onSpotClick }: ProfileSpotsListProps) {
+export function ProfileSpotsList({
+  spots,
+  onSpotClick,
+}: ProfileSpotsListProps) {
   if (spots?.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-12 text-gray-500">
@@ -21,7 +25,14 @@ export function ProfileSpotsList({ spots, onSpotClick }: ProfileSpotsListProps) 
       {spots?.map((spot) => (
         <div
           key={spot.id}
-          onClick={() => onSpotClick?.(spot.id)}
+          onClick={() => {
+            onSpotClick?.(spot.id);
+            track("selected_spot", {
+              spotId: spot.id,
+              origin: "profile_spots",
+              userId: spot.user.id,
+            });
+          }}
           className="flex gap-3 bg-white border border-gray-200 rounded-lg p-3 hover:shadow-md transition cursor-pointer"
         >
           {/* Top 3 Photos Grid */}

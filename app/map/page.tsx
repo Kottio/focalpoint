@@ -21,6 +21,7 @@ import { useGetOtherUserData } from "@/hooks/useGetOtherUserData";
 import { useSpotCreation } from "@/hooks/useSpotCreation";
 import { Tag } from "@/types/spot";
 import { getCategoryColor, getCategoryIcon } from "@/utils/map-constants";
+import { identify } from "@/lib/analytics";
 
 export default function MapPage() {
   // Auth
@@ -62,6 +63,7 @@ export default function MapPage() {
 
   //Fetch own user data direclty
   const { userData } = useGetUserData();
+
   //Fetch Other User data when otherProfile Id changes
   const { otherUserData } = useGetOtherUserData(otherProfileId);
 
@@ -83,6 +85,8 @@ export default function MapPage() {
   useEffect(() => {
     if (!isPending && !session) {
       router.push("/auth/signin");
+    } else if (session) {
+      identify(session.user.id);
     }
   }, [session, isPending, router]);
 
@@ -105,6 +109,7 @@ export default function MapPage() {
 
   const handleSpotSelect = (spotId: number) => {
     setSelectedLocId(spotId);
+
     setOtherProfileId(null);
     setTab("discover");
   };
@@ -173,7 +178,7 @@ export default function MapPage() {
   // Mobile View
   return (
     <>
-      {!isCreationMode && (
+      {!isCreationMode && !selectedLocId && (
         <div className="absolute z-10 top-3 w-full px-3 gap-2 flex items-center">
           {!isResearchMode ? (
             <>
@@ -259,16 +264,19 @@ export default function MapPage() {
           {!isCreationMode && (
             <div className="flex flex-col">
               {tab === "discover" ? (
-                <MainDrawer
-                  filteredSpots={filteredSpots}
-                  selectedLocId={selectedLocId}
-                  handleSpotSelect={handleSpotSelect}
-                  handleCloseSelection={handleCloseSelection}
-                  selectedTags={selectedTags}
-                  setShowFilter={setShowFilter}
-                  isLoading={isLoadingSelectedLoc}
-                  setOtherProfileId={setOtherProfileId}
-                />
+                <>
+                  {!isResearchMode && (
+                    <MainDrawer
+                      filteredSpots={filteredSpots}
+                      selectedLocId={selectedLocId}
+                      handleSpotSelect={handleSpotSelect}
+                      handleCloseSelection={handleCloseSelection}
+                      setShowFilter={setShowFilter}
+                      isLoading={isLoadingSelectedLoc}
+                      setOtherProfileId={setOtherProfileId}
+                    />
+                  )}
+                </>
               ) : (
                 <ProfilePage
                   userData={userData}
@@ -315,7 +323,7 @@ export default function MapPage() {
           />
         </div>
 
-        {otherProfileId && (
+        {otherProfileId && otherProfileId != session.user.id && (
           <div className="h-dvh w-dvw absolute bottom-0 bg-white z-2000">
             <ProfilePage
               userData={otherUserData}

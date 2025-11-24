@@ -16,7 +16,7 @@ export function ProfileHeader({
 }: ProfileHeaderProps) {
   return (
     <div className="flex items-center justify-center mb-4">
-      <div className="flex  flex-col justify-center items-center gap-2">
+      <div className="flex  items-center gap-4">
         {/* Avatar */}
         <div className="w-24 h-24 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center border-4 border-white shadow-lg overflow-hidden">
           {avatarUrl ? (
@@ -35,9 +35,7 @@ export function ProfileHeader({
         </div>
 
         {/* Username */}
-        <div
-          className={`flex  items-center justify-center gap-3 ${isOwnProfile ? "ml-14" : ""}`}
-        >
+        <div className={`flex  items-center justify-center gap-3 `}>
           <h1 className="text-xl font-bold text-gray-900">{username}</h1>
 
           {isOwnProfile && (

@@ -1,3 +1,4 @@
+import { track } from "@/lib/analytics";
 import { UserSpots } from "@/types/userData";
 import Image from "next/image";
 
@@ -5,8 +6,6 @@ interface ProfileSavedSpotsProps {
   spots: UserSpots[] | undefined;
   onSpotClick?: (spotId: number) => void;
 }
-
-
 
 export function ProfileSavedSpots({
   spots,
@@ -26,7 +25,13 @@ export function ProfileSavedSpots({
       {spots?.map((spot) => (
         <div
           key={spot.id}
-          onClick={() => onSpotClick?.(spot.id)}
+          onClick={() => {
+            onSpotClick?.(spot.id);
+            track("selected_spot", {
+              spotId: spot.id,
+              origin: "profile_saved_spot",
+            });
+          }}
           className="flex gap-3 bg-white border border-gray-200 rounded-lg p-3 hover:shadow-md transition cursor-pointer"
         >
           {/* Top 3 Photos Grid */}

@@ -106,7 +106,7 @@ export default function SpotList({
   } else {
     return (
       <div
-        className="h-dvh overflow-y-auto pb-50 bg-gray-50 px-3 py-2"
+        className="h-dvh overflow-y-auto pb-50 bg-gray-200 px-3 py-2"
         style={{
           overscrollBehavior: "contain",
           WebkitOverflowScrolling: "touch",
@@ -124,7 +124,7 @@ export default function SpotList({
             </button>
 
             {showSortMenu && (
-              <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl border border-gray-200 z-50">
+              <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl border border-gray-200 z-5">
                 <div className="py-2">
                   <button
                     className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-100 transition-colors ${

@@ -105,7 +105,7 @@ export async function GET(request: NextRequest) {
       photos: spot.photos,
       SavedSpotCount: spot.SavedSpot?.length || 0,
     }));
-    console.log(transformedSpots);
+
     return NextResponse.json(transformedSpots);
   } catch (error) {
     console.error("Error fetching spots:", error);
@@ -127,7 +127,6 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json();
-    console.log("Creating spot with data:", body);
 
     // Validate required fields
     if (!body.title || !body.latitude || !body.longitude || !body.category) {
@@ -153,7 +152,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Create the spot with tags and photos
-    const newSpot = await prisma.spot.create({
+    await prisma.spot.create({
       data: {
         title: body.title,
         description: body.description || null,
@@ -211,8 +210,6 @@ export async function POST(request: NextRequest) {
         },
       },
     });
-
-    console.log("Spot created successfully:", newSpot);
 
     return NextResponse.json({ status: 201 });
   } catch (error) {

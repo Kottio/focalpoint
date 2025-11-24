@@ -203,7 +203,7 @@ export async function GET(
         SavedSpotCount: saved.spot._count.SavedSpot,
       })),
     };
-    console.log(formattedData);
+
     return NextResponse.json(formattedData);
   } catch (error) {
     console.error("Error fetching user spots:", error);

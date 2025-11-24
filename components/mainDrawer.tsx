@@ -1,7 +1,6 @@
 "use client";
 import { Drawer } from "vaul";
 import { Spot } from "@/types/spot";
-import { Tag } from "@/types/spot";
 import useSpotDetails from "@/hooks/useSpotDetails";
 import SpotList from "./spotList";
 import { useDrawerState } from "@/hooks/useDrawerState";
@@ -15,7 +14,6 @@ interface MainDrawerProps {
   handleSpotSelect: (spotId: number) => void;
   handleCloseSelection: () => void;
   isLoading: boolean;
-  selectedTags: Tag[];
   setShowFilter: (version: boolean) => void;
   setOtherProfileId: (userId: string) => void;
 }
@@ -25,7 +23,6 @@ export function MainDrawer({
   selectedLocId,
   handleSpotSelect,
   handleCloseSelection,
-  selectedTags,
   setShowFilter,
   isLoading,
   setOtherProfileId,
@@ -57,7 +54,7 @@ export function MainDrawer({
           <Drawer.Description className="sr-only">
             Browse and explore available spots with filtering options
           </Drawer.Description>
-          <DrawerHeader selectedTags={selectedTags} />
+          <DrawerHeader filteredSpots={filteredSpots} />
 
           {/* Medium view - photo grid */}
           {snap === snapPoints[1] && (

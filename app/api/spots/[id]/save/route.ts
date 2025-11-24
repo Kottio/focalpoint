@@ -29,13 +29,6 @@ export async function POST(
       return NextResponse.json({ error: "Invalid spot ID" }, { status: 400 });
     }
 
-    console.log(
-      "Intent to save Spot",
-      spotId,
-      "With user",
-      session.user.username
-    );
-
     const spotAlreadySaved = await prisma.savedSpot.findUnique({
       where: {
         userId_spotId: {

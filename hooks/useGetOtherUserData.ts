@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { UserData } from "@/types/userData";
+import { track } from "@/lib/analytics";
 
 export function useGetOtherUserData(userId: string | null) {
   const [otherUserData, setOtherUserData] = useState<UserData | null>(null);
@@ -27,6 +28,7 @@ export function useGetOtherUserData(userId: string | null) {
   useEffect(() => {
     if (userId) {
       fetchUserData();
+      track("viewOtherProfile", { profileId: userId });
     }
   }, [userId]);
 

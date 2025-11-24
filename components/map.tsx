@@ -4,6 +4,7 @@ import { useMapBox } from "../hooks/useMapBox";
 import { useMapMarker } from "@/hooks/useMapMarker";
 import { useCreationMarker } from "@/hooks/useCreationMarker";
 import { useEffect, useRef, useState } from "react";
+import { track } from "@/lib/analytics";
 
 export interface mapBounds {
   north: number;
@@ -162,7 +163,10 @@ export default function Map({
         <button
           className="absolute right-5 top-20 z-30 flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-medium text-gray-700 shadow-lg 
    border-gray-200"
-          onClick={handleUpdateMapBound}
+          onClick={() => {
+            handleUpdateMapBound();
+            track("refresh_spots");
+          }}
         >
           <svg
             className="w-4 h-4"

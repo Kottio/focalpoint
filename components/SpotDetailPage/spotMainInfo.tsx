@@ -1,6 +1,7 @@
 import { SpotDetailsType } from "@/types/spot-details";
-import { Bookmark, Camera, ThumbsUp, User, Footprints } from "lucide-react";
+import { Bookmark, Camera, User, Footprints } from "lucide-react";
 import { useSaveSpot } from "@/hooks/useSaveSpot";
+import { track } from "@/lib/analytics";
 
 interface SpotMainInfo {
   selectedLocation: SpotDetailsType;
@@ -27,8 +28,24 @@ export function SpotMainInfo({
 
   return (
     <div className="w-full flex flex-col bg-white">
+      <div className="w-full flex items-center justify-center -mt-6 z-20">
+        <button
+          className="w-14 h-14 bg-white flex items-center justify-center rounded-full border-2 border-gray-200 hover:border-gray-300 hover:shadow-md transition-all shadow-sm"
+          aria-label="Add photo"
+          onClick={() => {
+            setAddPhoto(true);
+            track("spot_interaction", {
+              spotId: selectedLocation.id,
+              interaction: "add_photos",
+              status: "started",
+            });
+          }}
+        >
+          <Camera size={22} className="text-gray-700" strokeWidth={2} />
+        </button>
+      </div>
       {/* Header Section */}
-      <div className="flex items-center justify-between px-4 pt-4">
+      <div className="flex items-center justify-between px-4 pt-1 ">
         <div className="flex items-center gap-1">
           <h1 className="text-xl font-semibold text-gray-900 flex-1 pr-4">
             {selectedLocation.title}
@@ -39,6 +56,12 @@ export function SpotMainInfo({
           <button
             className="w-9 h-9 flex items-center justify-center rounded-full border border-gray-300 hover:bg-gray-50 transition"
             aria-label="Back"
+            onClick={() => {
+              track("spot_interaction", {
+                spotId: selectedLocation.id,
+                interaction: "get_direction",
+              });
+            }}
           >
             <Footprints size={20} className="text-gray-600" />
           </button>
@@ -50,7 +73,14 @@ export function SpotMainInfo({
                 : "border-gray-300 bg-white hover:bg-gray-50"
             }`}
             aria-label={isSaved ? "Remove bookmark" : "Bookmark"}
-            onClick={toggleSave}
+            onClick={() => {
+              track("spot_interaction", {
+                spotId: selectedLocation.id,
+                interaction: "toggleSave",
+                status: !selectedLocation.isSaved,
+              });
+              toggleSave();
+            }}
           >
             <Bookmark
               size={18}
@@ -58,16 +88,6 @@ export function SpotMainInfo({
               className={`transition-colors ${isSaved ? "text-gray-800" : "text-gray-600"}`}
               strokeWidth={2}
             />
-          </button>
-
-          <button
-            className="w-9 h-9 flex items-center justify-center rounded-full border border-gray-300 hover:bg-gray-50 transition"
-            aria-label="Add photo"
-            onClick={() => {
-              setAddPhoto(true);
-            }}
-          >
-            <Camera size={18} className="text-gray-600" />
           </button>
         </div>
       </div>
@@ -79,10 +99,10 @@ export function SpotMainInfo({
           <span className="font-medium">{selectedLocation.SpotSavesCount}</span>
         </div>
 
-        <div className="flex items-center gap-1.5">
+        {/* <div className="flex items-center gap-1.5">
           <ThumbsUp size={20} className="text-gray-500" />
           <span className="font-medium">{selectedLocation.upvotes}</span>
-        </div>
+        </div> */}
       </div>
 
       {/* User Section */}

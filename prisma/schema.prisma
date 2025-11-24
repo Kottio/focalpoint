@@ -35,6 +35,7 @@ model User {
   SpotComment   SpotComment[]
   SavedSpots    SavedSpot[]
   PhotoBatch    PhotoBatch[]
+  events        Event[]
 
   @@map("users")
 }
@@ -270,4 +271,22 @@ model Verification {
   @@index([userId])
   @@index([expiresAt])
   @@map("verifications")
+}
+
+model Event {
+  id         String   @id @default(cuid())
+  eventName  String   @map("event_name")
+  userId     String?  @map("user_id")
+  sessionId  String   @map("session_id")
+  properties Json     @default("{}")
+  pageUrl    String?  @map("page_url")
+  timestamp  DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@index([eventName])
+  @@index([userId])
+  @@index([sessionId])
+  @@index([timestamp])
+  @@map("events")
 }

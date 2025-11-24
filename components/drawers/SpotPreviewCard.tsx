@@ -1,8 +1,9 @@
-'use client'
-import { Spot } from '@/types/spot';
-import { Camera, BookMarked } from 'lucide-react';
-import Image from 'next/image';
-import { getCategoryColor, getCategoryIcon } from '@/utils/map-constants';
+"use client";
+import { Spot } from "@/types/spot";
+import { Camera, Bookmark } from "lucide-react";
+import Image from "next/image";
+import { getCategoryColor, getCategoryIcon } from "@/utils/map-constants";
+import { track } from "@/lib/analytics";
 
 interface SpotPreviewCardProps {
   spot: Spot;
@@ -10,53 +11,61 @@ interface SpotPreviewCardProps {
 }
 
 export function SpotPreviewCard({ spot, onSelect }: SpotPreviewCardProps) {
-
   return (
     <div
-      className="flex-shrink-0 h-50 w-60 cursor-pointer transition-all duration-200"
-      onClick={() => onSelect(spot.id)}
+      className="flex-shrink-0 h-52 w-64 cursor-pointer transition-all duration-200 hover:scale-[1.02]"
+      onClick={() => {
+        onSelect(spot.id);
+        track("selected_spot", { spotId: spot.id, origin: "drawer_small" });
+      }}
     >
-
-      <div className="relative w-full h-full rounded-lg border-3" style={{
-        borderColor: `${getCategoryColor(spot.category)}`
-
-      }}>
-
-        <div className="absolute z-20   text-white " >
-          <div className='text-white text-sm rounded-br p-1' style={{ backgroundColor: `${getCategoryColor(spot.category)}` }} >
-            {getCategoryIcon(spot.category)} </div>
+      <div
+        className="relative w-full h-full rounded-xl overflow-hidden border-2 shadow-md"
+        style={{
+          borderColor: `${getCategoryColor(spot.category)}`,
+        }}
+      >
+        {/* Category Badge */}
+        <div className="absolute top-0 left-0 z-20">
+          <div
+            className="text-white text-sm rounded-br-lg p-1.5"
+            style={{ backgroundColor: `${getCategoryColor(spot.category)}` }}
+          >
+            {getCategoryIcon(spot.category)}
+          </div>
         </div>
 
+        {/* Featured Photo */}
         <Image
-          src={spot.photos?.sort((a, b) => b.likes - a.likes)[0]?.originalUrl || '/placeholder.jpg'}
+          src={
+            spot.photos?.sort((a, b) => b.likes - a.likes)[0]?.originalUrl ||
+            "/placeholder.jpg"
+          }
           alt={spot.title}
           fill
-          sizes='200px'
-          className="w-full h-full object-cover rounded-lg "
-        ></Image>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent rounded" />
+          sizes="256px"
+          className="object-cover"
+        />
 
+        {/* Gradient Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
 
-
-        <div className="absolute bottom-1 left-2 right-2 flex  items-end justify-between">
-
-          {/* <p className=" text-white text-xs font-medium truncate" >{spot.title}</p> */}
-
-          <div className='flex-col'>
-            <div className='text-white flex gap-1 items-center'>
-              {spot.photos.length}
-              <Camera strokeWidth={1} size={20}></Camera> </div>
-            <div className='text-white flex gap-1'>
-              {spot.upvotes}
-              <BookMarked strokeWidth={1} size={20}></BookMarked> </div>
+        {/* Stats Row */}
+        <div className="absolute bottom-0 left-0 right-0 px-3 py-2 flex items-center gap-3">
+          <div className="flex items-center gap-1.5 text-white">
+            <Camera size={16} strokeWidth={2} />
+            <span className="text-sm font-medium">
+              {spot.photos?.length || 0}
+            </span>
           </div>
-
-
-
+          <div className="flex items-center gap-1.5 text-white">
+            <Bookmark size={16} strokeWidth={2} />
+            <span className="text-sm font-medium">
+              {spot.SavedSpotCount || 0}
+            </span>
+          </div>
         </div>
-
-
       </div>
-    </div >
+    </div>
   );
 }
